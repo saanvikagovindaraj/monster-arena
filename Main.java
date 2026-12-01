@@ -1,4 +1,3 @@
-// Super Monster Smash - ALL IN ONE FILE (Java 8 + Swing). Paste this whole file into JavaFiddle.
 import java.awt.*;
 import java.awt.*;   // we need this for colors and drawing
 import java.awt.*;  // awt has Color, Graphics and other drawing stuff
@@ -43,8 +42,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;  // we need JPanel to make the game window area
 import javax.swing.SwingUtilities;
 
-// ===================== Main.java =====================
-// Super Monster Smash: a two player Smash style monster fighting game (Java 8, Swing)
 public class Main {
     public static void main(String[] args) {
         // build the window on the Swing thread so it does not glitch
@@ -64,7 +61,6 @@ public class Main {
     }
 }
 
-// ===================== GamePanel.java =====================
 // Game loop, input and fight rules. All the screen drawing lives in Screens.java.
 @SuppressWarnings("serial")
 class GamePanel extends JPanel implements KeyListener, ActionListener {  // the game screen, it listens for keys and timer ticks
@@ -102,7 +98,6 @@ class GamePanel extends JPanel implements KeyListener, ActionListener {  // the 
         timer.start();  // start the timer so the game runs
     }
 
-    // ================= window size =================
 
     private double curScale = 1.0;  // how much the window is scaled (1.0 is full size)
 
@@ -128,7 +123,6 @@ class GamePanel extends JPanel implements KeyListener, ActionListener {  // the 
         applySize(curScale > 0.9 ? 0.8 : curScale > 0.7 ? 0.65 : curScale > 0.55 ? 0.5 : 1.0);  // pick the next smaller size, or go back to full size
     }
 
-    // ================= input helpers =================
 
     private boolean tap(int... keys) {  // checks if any of these keys were just pressed
         for (int k : keys) if (tapped.contains(k)) return true;  // loop through the keys and say true if one was tapped
@@ -147,7 +141,6 @@ class GamePanel extends JPanel implements KeyListener, ActionListener {  // the 
     @Override public void keyReleased(KeyEvent e) { held.remove(e.getKeyCode()); }  // when a key is let go, remove it from held
     @Override public void keyTyped(KeyEvent e) { }  // we do not use this but have to have it
 
-    // ================= update =================
 
     private static final double STEP_NS = 1e9 / 60.0;     // the game always advances at 60 updates per second
     private long lastNs = System.nanoTime(), fpsNs = lastNs;  // lastNs is the last time, fpsNs is the last time we counted fps
@@ -304,7 +297,6 @@ class GamePanel extends JPanel implements KeyListener, ActionListener {  // the 
         }
     }
 
-    // ================= drawing =================
 
     @Override
     protected void paintComponent(Graphics g0) {  // draws everything on the screen
@@ -351,7 +343,6 @@ final class AffineTransformHolder {  // helper class for the screen shake
     static void reset(Graphics2D g) { g.setTransform(saved); }  // put the saved transform back
 }
 
-// ===================== Screens.java =====================
 // everything drawn on top of the stage: menus, HUD, countdown, pause and winner screens
 final class Screens {
     private Screens() { } // nobody should make a Screens object, its all static
@@ -365,7 +356,6 @@ final class Screens {
     private static final Font SMALLB = new Font("SansSerif", Font.BOLD, 12); // tiny bold font
     private static final Color DIM = new Color(205, 198, 235); // soft light purple for less important text
 
-    // ---------- helpers ----------
 
     static void center(Graphics2D g, String s, int cx, int y) {
         // shift left by half the text width so it sits in the middle of cx
@@ -410,7 +400,6 @@ final class Screens {
         g.fillRoundRect(x, y, (int) (w * Math.max(0.08, Math.min(1, frac))), 8, 8, 8);
     }
 
-    // ---------- title ----------
 
     static void title(Graphics2D g, GamePanel p) {
         g.setFont(BIG); // use the huge font
@@ -448,7 +437,6 @@ final class Screens {
         }
     }
 
-    // ---------- how to play ----------
 
     static void howTo(Graphics2D g, GamePanel p) {
         g.setFont(H1); // heading font
@@ -507,7 +495,6 @@ final class Screens {
         center(g, "Menus: arrow keys move, Enter / F / , select, Esc / G / . go back      F4: window size      M: mute", W / 2, 578);
     }
 
-    // ---------- character select ----------
 
     static final int COLS = 4; // how many monster cards in each row
     static int rows() { return (Fighter.COUNT + COLS - 1) / COLS; } // number of rows, rounded up
@@ -587,7 +574,6 @@ final class Screens {
         center(g, "Esc: back to title", W / 2, 568); // how to go back
     }
 
-    // ---------- fight overlays ----------
 
     static void hud(Graphics2D g, GamePanel p) {
         for (int pl = 0; pl < 2; pl++) { // draw a box for each player
@@ -665,7 +651,6 @@ final class Screens {
     }
 }
 
-// ===================== Arena.java =====================
 // the stage: one big island plus three floating platforms, sky is drawn once and saved
 class Arena {
     final List<Rectangle2D.Double> platforms = new ArrayList<Rectangle2D.Double>(); // all the platforms players can stand on
@@ -740,7 +725,6 @@ class Arena {
     }
 }
 
-// ===================== Fighter.java =====================
 // base class for every monster (smash style)
 //
 // controls (see Controls.java):
@@ -805,7 +789,7 @@ abstract class Fighter {  // every monster extends this class
         this.keys = Controls.KEYS[player];  // get this player's keys from Controls
     }
 
-    // ---- defined by each monster ----
+    
     public abstract String name();  // each monster gives its own name
     public abstract String blurb();  // and a short description
     // names of the moves: neutral, side, up, down, special
@@ -818,7 +802,6 @@ abstract class Fighter {  // every monster extends this class
     // draw with the feet at (0,0), body going up (negative y), facing right, about 60px wide
     protected abstract void paintBody(Graphics2D g, int t);  // each monster draws its own body
 
-    // ---- small helpers ----
     public double getCx() { return x + w / 2.0; }  // x of the center of the monster
     public double getCy() { return y + h / 2.0; }  // y of the center of the monster
     public java.awt.geom.Rectangle2D getBounds() { return new java.awt.geom.Rectangle2D.Double(x + 4, y, w - 8, h); }  // the box used to check hits, a bit skinnier than the monster
@@ -879,7 +862,6 @@ abstract class Fighter {  // every monster extends this class
         }
     }
 
-    // ---- per-frame update ----
     public void update(Set<Integer> held, Set<Integer> tapped, Arena arena, List<Hitbox> boxes) {  // runs every frame to update the monster
         animTick++;  // count frames for animation
         if (invuln > 0) invuln--;  // invincible timer counts down
@@ -1047,7 +1029,6 @@ abstract class Fighter {  // every monster extends this class
     public void drawBig(Graphics2D g, double cx, double footY, int k, int t) { }
 }
 
-// ===================== SpriteFighter.java =====================
 // A Fighter drawn from pixel art (see Sprites.java).
 // Moves that have an animation clip play it frame by frame while the move happens.
 // Everything else (walking, jumping, moves with no clip) is animated by code
@@ -1239,7 +1220,6 @@ abstract class SpriteFighter extends Fighter {   // extends Fighter so it gets a
     }
 }
 
-// ===================== Dracohm.java =====================
 // Electric dragon. Balanced all around, with a fast lightning bolt special.
 class Dracohm extends SpriteFighter {
     private static final Color ZAP = new Color(255, 232, 70);  // yellow electric color
@@ -1287,7 +1267,6 @@ class Dracohm extends SpriteFighter {
     }
 }
 
-// ===================== Fawna.java =====================
 // Young forest deer. Fast and light, rushes in with its antlers and throws a fan of leaves.
 class Fawna extends SpriteFighter {
     private static final Color LEAF = new Color(120, 224, 110);  // green color for leaves
@@ -1337,7 +1316,6 @@ class Fawna extends SpriteFighter {
     }
 }
 
-// ===================== Hissteria.java =====================
 // Purple viper. Big, slow and heavy, with long reach and an arcing venom glob.
 class Hissteria extends SpriteFighter {
     private static final Color ACID = new Color(176, 240, 60);  // toxic green color
@@ -1386,7 +1364,6 @@ class Hissteria extends SpriteFighter {
     }
 }
 
-// ===================== Abracat.java =====================
 // Ghost cat wizard. Light and floaty, with tricky wand spells and a clone special.
 class Abracat extends SpriteFighter {
     private static final Color MAGIC = new Color(236, 150, 255);  // pink purple magic color
@@ -1435,7 +1412,6 @@ class Abracat extends SpriteFighter {
     }
 }
 
-// ===================== Spoink.java =====================
 // Angel piglet on spring legs. Super bouncy, with a glowing pearl shot and a tornado bounce special.
 class Spoink extends SpriteFighter {
     private static final Color PINK = new Color(255, 150, 205);  // pink color of the pig
@@ -1487,7 +1463,6 @@ class Spoink extends SpriteFighter {
     }
 }
 
-// ===================== Vulpyre.java =====================
 // Fire fox with three blazing tails. Very fast and light, with a flamethrower and fire clones.
 class Vulpyre extends SpriteFighter {
     private static final Color FIRE = new Color(255, 140, 40);  // orange fire color
@@ -1535,7 +1510,6 @@ class Vulpyre extends SpriteFighter {
     }
 }
 
-// ===================== Krillionaire.java =====================
 // Pirate coconut crab. Slow and heavy, with huge claws and a shell piled with treasure.
 class Krillionaire extends SpriteFighter {
     private static final Color CLAW = new Color(90, 190, 255);  // blue color of the claws
@@ -1585,7 +1559,6 @@ class Krillionaire extends SpriteFighter {
     }
 }
 
-// ===================== Frostarch.java =====================
 // Royal ice penguin. Long reach beak slide and a blizzard of ice shards, sturdy.
 class Frostarch extends SpriteFighter {
     private static final Color ICE = new Color(120, 230, 255);  // icy blue color
@@ -1636,7 +1609,6 @@ class Frostarch extends SpriteFighter {
     }
 }
 
-// ===================== Hitbox.java =====================
 // any damaging area: a kick, a fireball, a gust of wind
 class Hitbox {
     final Fighter owner; // who made this hitbox (so it cannot hit them)
@@ -1749,7 +1721,6 @@ class Hitbox {
     }
 }
 
-// ===================== Particle.java =====================
 // a tiny spark used for hit effects and knockouts
 final class Particle {
     double x, y, vx, vy, size; // position, speed and how big it is
@@ -1797,7 +1768,6 @@ final class Particle {
     }
 }
 
-// ===================== Controls.java =====================
 // all the key bindings are in here so changing a key is a one line edit
 final class Controls {
     private Controls() { } // private so nobody makes a Controls object
@@ -1828,7 +1798,6 @@ final class Controls {
     public static final int PAUSE = KeyEvent.VK_SPACE; // space pauses the game
 }
 
-// ===================== Art.java =====================
 // small drawing helpers (colors, ovals, glows), kept light so it runs smoothly in a browser
 final class Art {
     private Art() { } // private so nobody makes an Art object
@@ -1863,12 +1832,7 @@ final class Art {
     }
 }
 
-// ===================== Sprites.java =====================
-/**
- * GENERATED by tools/make_sprites.py from sprites/monsters.json - do not edit by hand.
- * All pixel art and animation frames are stored as compressed text (see Inflate.java), so the game needs no image files.
- * Roster order: dracohm, fawna, hissteria, abracat, spoink, vulpyre, krillionaire, frostarch
- */
+//Roster order: dracohm, fawna, hissteria, abracat, spoink, vulpyre, krillionaire, frostarch
 final class Sprites {
     static final int COUNT = 8;
     private static final String ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -2080,7 +2044,6 @@ final class Sprites {
     }
 }
 
-// ===================== Clip.java =====================
 // one animation for one move, the frames come from Sprites.java
 // some clips also have a "shot" picture that leaves the body at frame launch and flies as a projectile
 final class Clip {
@@ -2132,7 +2095,6 @@ final class Clip {
     BufferedImage[] shot() { build(); return proj; } // hand back the shot pictures
 }
 
-// ===================== Inflate.java =====================
 // a tiny decompressor for deflate data (what zlib, gzip and png use), it unpacks the art in Sprites.java
 // written by hand instead of java.util.zip so it works everywhere, even online Java editors
 final class Inflate {
@@ -2265,7 +2227,6 @@ final class Inflate {
     }
 }
 
-// ===================== Specials.java =====================
 // Specials: the big special attacks drawn with code on top of each monster's animation.
 // Each one is a Hitbox with an Fx that says how it moves and how it is drawn.
 // age is how many frames old a thing is, and one frame is one tick of the game.
@@ -2284,7 +2245,6 @@ final class Specials {  // this class holds all the big special attacks
         g.fillRect(-60, -60, 1080, 720);  // fill a rectangle bigger than the screen so every edge is covered
     }
 
-    // ---------- lightning from the sky (Dracohm) ----------
     static void lightning(final Fighter o, List<Hitbox> b, int delay, final Color col) {  // lightning: a warning on the ground first, then a bolt hits the enemy
         Hitbox warn = box(o, 0, 0, 1, 1, delay + 10, 0, 0, 0, col);  // warning box that lasts a bit longer than the delay, size 1 by 1 because it is only for looks
         warn.visualOnly = true;  // visualOnly means it can not hurt anyone
@@ -2337,7 +2297,6 @@ final class Specials {  // this class holds all the big special attacks
         b.add(bolt);  // add the bolt to the list
     }
 
-    // ---------- giant pink tornado (Spoink) ----------
     static void tornado(final Fighter o, List<Hitbox> b, int delay, final Color col) {  // tornado: a big pink spinning tornado that rolls forward
         double feet = o.y + o.h;  // feet is the y position of the bottom of the monster
         Hitbox hb = box(o, o.getCx() + o.facing * 40, feet - 125, 150, 260, 85, 13, 9 * o.facing, -11, col);  // tall box (150 wide, 260 tall), lasts 85 frames, 13 damage, starts a little in front of the monster
@@ -2371,7 +2330,6 @@ final class Specials {  // this class holds all the big special attacks
         b.add(hb);  // add the tornado to the list
     }
 
-    // ---------- ghost / fire copies that all shoot, then vanish (Abracat, Fire Fox) ----------
     private static final double[][] SPOTS = {{250, 430}, {480, 430}, {710, 430}, {280, 350}, {680, 350}, {480, 270}};  // six spots on the screen (x, y) where the clones can show up, 430 is the ground
 
     static void clones(final SpriteFighter o, List<Hitbox> b, int delay, final Color col, final boolean fire) {  // clones: three copies of the monster appear, each shoots a ball, then they fade
@@ -2432,7 +2390,6 @@ final class Specials {  // this class holds all the big special attacks
         }
     }
 
-    // ---------- sound-wave rings (Hissteria) ----------
     static void rings(final Fighter o, List<Hitbox> b, int delay, final Color col, final Color col2) {  // rings: two sets of sound rings, one going left and one going right
         for (int s = -1; s <= 1; s += 2) {  // s is -1 then 1, so one goes each way
             final int dir = s;  // save the direction
@@ -2459,7 +2416,6 @@ final class Specials {  // this class holds all the big special attacks
         }
     }
 
-    // ---------- rolling boulder (Fawna) ----------
     static void boulder(final Fighter o, List<Hitbox> b, int delay, final Color col) {  // boulder: a rock that rolls forward and bounces
         double feet = o.y + o.h;  // feet is the bottom of the monster
         Hitbox hb = box(o, o.getCx() + o.facing * 70, feet - 62, 130, 124, 90, 13, 10 * o.facing, -9, col);  // box 130 by 124, lasts 90 frames, 13 damage, starts in front of the monster on the ground
@@ -2495,7 +2451,6 @@ final class Specials {  // this class holds all the big special attacks
         b.add(hb);  // add the boulder to the list
     }
 
-    // ---------- expanding wave that fills the screen (Frostarch freeze, Krillionaire gold flash) ----------
     static void wave(final Fighter o, List<Hitbox> b, int delay, final Color col, final Color col2, final boolean gold, double dmg) {  // wave: a ring that grows until it fills the screen, ice blue or gold
         Hitbox hb = box(o, o.getCx(), o.getCy(), 60, 60, 38, dmg, 10, -9, col);  // starts small (60 by 60) at the monster, lasts 38 frames
         hb.grow = 26;  // it grows 26 pixels every frame
@@ -2539,7 +2494,6 @@ final class Specials {  // this class holds all the big special attacks
         b.add(hb);  // add the wave to the list
     }
 
-    // ---------- flamethrower stream (Fire Fox short range) ----------
     static void flame(final Fighter o, List<Hitbox> b, int delay) {  // flame: a short fire stream from the mouth
         Hitbox hb = box(o, o.getCx() + o.facing * 120, o.getCy() - 18, 230, 74, 16, 6, 6 * o.facing, -3, new Color(255, 150, 40));  // box 230 by 74, lasts 16 frames, 6 damage, orange color, in front of the monster
         hb.follow = true;  // follow means it stays stuck to the monster
@@ -2577,7 +2531,6 @@ final class Specials {  // this class holds all the big special attacks
         b.add(hb);
     }
 
-    // ---------- floating text (DEEP CUT!) ----------
     static void shout(final Fighter o, final String text, List<Hitbox> b, int delay, final Color fill, final Color rim) {  // shout: big text that pops up over the monster for a moment
         Hitbox hb = box(o, 0, 0, 1, 1, 26, 0, 0, 0, fill);  // box lasts 26 frames and does nothing, it is only for looks
         hb.visualOnly = true;  // only for looks
@@ -2613,7 +2566,6 @@ final class Specials {  // this class holds all the big special attacks
     }  // add the text to the list
 }
 
-// ===================== Music.java =====================
 // Sound for the game. The background song is a short loop made from Pokemon.mp3 (see MusicData.java).
 // Everything is wrapped in try/catch so the game still runs if the computer or editor has no sound.
 final class Music {   // final so nobody can extend it
@@ -2747,8 +2699,6 @@ final class Music {   // final so nobody can extend it
     }
 }
 
-// ===================== MusicData.java =====================
-/** GENERATED by tools/make_music.py from music/Pokemon.mp3 - do not edit by hand. */
 final class MusicData {
     private MusicData() { }
 
