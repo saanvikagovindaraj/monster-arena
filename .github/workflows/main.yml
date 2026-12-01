@@ -1,20 +1,23 @@
-name: Build Jar
+name: Build Standalone Windows App
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '8'
-      - name: Compile and Package
+          java-version: '17'
+      - name: Compile Java 8 and Package EXE
+        shell: pwsh
         run: |
-          javac Main.java
-          jar cfe MonsterArena.jar Main *.class
-      - name: Upload Jar
+          mkdir build
+          javac --release 8 -d build Main.java
+          jar cfe MonsterArena.jar Main -C build .
+          jpackage --type app-image --name MonsterArena --input . --main-jar MonsterArena.jar --main-class Main
+      - name: Upload Standalone Game
         uses: actions/upload-artifact@v4
         with:
-          name: MonsterArena
-          path: MonsterArena.jar
+          name: MonsterArena-Windows-NoJavaNeeded
+          path: MonsterArena/
